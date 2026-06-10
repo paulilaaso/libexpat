@@ -169,7 +169,7 @@ pub fn build(b: *std.Build) void {
     }
 
     const run_xmlwf_cmd = b.addRunArtifact(xmlwf);
-    run_xmlwf_cmd.addPassthruArgs();
+    if (b.args) |args| run_xmlwf_cmd.addArgs(args);
 
     const xmlwf_step = b.step("xmlwf", "run xmlwf");
     xmlwf_step.dependOn(&run_xmlwf_cmd.step);
@@ -247,7 +247,7 @@ pub fn build(b: *std.Build) void {
         }
 
         const run_test_cmd = b.addRunArtifact(test_exe);
-        run_test_cmd.addPassthruArgs();
+        if (b.args) |args| run_test_cmd.addArgs(args);
         test_step.dependOn(&run_test_cmd.step);
     }
 
@@ -267,7 +267,7 @@ pub fn build(b: *std.Build) void {
     benchmark.root_module.linkLibrary(expat);
 
     const run_benchmark_cmd = b.addRunArtifact(benchmark);
-    run_benchmark_cmd.addPassthruArgs();
+    if (b.args) |args| run_benchmark_cmd.addArgs(args);
 
     const benchmark_step = b.step("benchmark", "Run benchmark");
     benchmark_step.dependOn(&run_benchmark_cmd.step);
